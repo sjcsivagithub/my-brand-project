@@ -1,21 +1,15 @@
-// Import React core library
+// main.jsx
+// Entry point of the application
+
 import React from "react";
-
-// Import ReactDOM for rendering the app
 import ReactDOM from "react-dom/client";
-
-// Import root App component
 import App from "./App";
-
-// Import global styles (Tailwind)
+import { Provider } from "react-redux"; // Redux Provider
+import { store } from "./store";
 import "./index.css";
 
-/**
- * React 18 root rendering
- * StrictMode helps catch errors in development
- */
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
+  <Provider store={store}>
     <App />
-  </React.StrictMode>
+  </Provider>
 );

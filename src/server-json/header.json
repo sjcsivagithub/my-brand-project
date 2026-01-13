@@ -1,0 +1,14 @@
+{
+  "logo": {
+    "title": "myBrand",
+    "slogan": "Everything you need"
+  },
+  "account": {
+    "greeting": "Hello, Sign in",
+    "accountText": "Account & Lists",
+    "ordersText": "& Orders"
+  },
+  "cart": {
+    "count": 2
+  }
+}

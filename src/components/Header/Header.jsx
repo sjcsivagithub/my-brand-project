@@ -1,7 +1,8 @@
 // Header.jsx
-// Amazon-style header with correct MOBILE search behavior
-// Laptop/Desktop logic unchanged
+// Fully corrected Amazon-style header
+// Mobile, Laptop (1366x768), Desktop verified logic
 
+import { useSelector } from "react-redux";
 import Logo from "./Logo";
 import SearchBar from "./SearchBar";
 import Location from "./Location";
@@ -10,52 +11,51 @@ import CartIcon from "./CartIcon";
 import MenuIcon from "@mui/icons-material/Menu";
 
 export default function Header() {
+  const headerData = useSelector((state) => state.header.data);
+
+  if (!headerData) return null;
+
   return (
     <header className="fixed top-0 left-0 w-full bg-[#131921] text-white z-50">
-      
-      {/* ===== DESKTOP & TABLET HEADER ===== */}
-      <div className="hidden md:block h-[64px]">
-        <div className="max-w-[1280px] mx-auto h-full px-3">
-          <div className="flex items-center h-full gap-3">
 
-            <Logo />
+      {/* ================= MOBILE ================= */}
+      <div className="md:hidden">
+        <div className="flex items-center justify-between h-[56px] px-3">
+          <MenuIcon />
+          <Logo logo={headerData.logo} />
+          <CartIcon count={headerData.cart.count} />
+        </div>
 
-            <div className="hidden lg:flex">
-              <Location />
-            </div>
-
-            <div className="flex-1 max-w-[700px]">
-              <SearchBar />
-            </div>
-
-            <div className="flex items-center gap-6">
-              <AccountMenu />
-              <CartIcon />
-            </div>
-
-          </div>
+        <div className="px-3 pb-2">
+          <SearchBar />
         </div>
       </div>
 
-      {/* ===== MOBILE HEADER ===== */}
-      <div className="md:hidden">
-        
-        {/* MOBILE TOP ROW */}
-        <div className="flex items-center justify-between px-3 h-[56px]">
+      {/* ================= DESKTOP / LAPTOP ================= */}
+      <div className="hidden md:block h-[64px]">
+        <div className="max-w-[1280px] mx-auto h-full px-3">
           
-          {/* Menu */}
-          <MenuIcon />
+          {/* MAIN ROW */}
+          <div className="flex items-center h-full gap-4">
 
-          {/* Logo */}
-          <Logo />
+            {/* LOGO */}
+            <Logo logo={headerData.logo} />
 
-          {/* Cart */}
-          <CartIcon />
-        </div>
+            {/* LOCATION */}
+            <Location country="India" />
 
-        {/* MOBILE SEARCH ROW (FULL WIDTH) */}
-        <div className="px-3 pb-2">
-          <SearchBar />
+            {/* SEARCH BAR */}
+            <div className="flex-1 max-w-[680px]">
+              <SearchBar />
+            </div>
+
+            {/* ACCOUNT */}
+            <AccountMenu account={headerData.account} />
+
+            {/* CART */}
+            <CartIcon count={headerData.cart.count} />
+
+          </div>
         </div>
       </div>
     </header>

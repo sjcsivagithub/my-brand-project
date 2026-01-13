@@ -1,9 +1,14 @@
-export default function Logo() {
+// Logo.jsx
+// Displays brand info from Redux data
+
+export default function Logo({ logo }) {
   return (
-    <div className="min-w-[100px] cursor-pointer">
-      <div className="text-xl font-bold text-orange-400">myBrand</div>
+    <div>
+      <div className="text-xl font-bold text-orange-400">
+        {logo.title}
+      </div>
       <div className="text-xs text-gray-300 hidden sm:block">
-        Everything you need
+        {logo.slogan}
       </div>
     </div>
   );
